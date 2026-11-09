@@ -40,7 +40,7 @@ import BlogPost from './components/BlogPost';
 import ResetPassword from './components/ResetPassword';
 import Compare from './components/Compare';
 import SupportTicket from './components/SupportTicket';
-import ThankYou from './components/ThankYou';
+import ThankYou from './components/Thankyou';
 import NotFound from './components/NotFound';
 
 function App() {

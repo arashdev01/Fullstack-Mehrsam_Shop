@@ -79,7 +79,7 @@ def keep_site_content(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-    dependencies = [('shop', '0009_blogcategory_teammember_alter_order_status_and_more')]
+    dependencies = [('shop', '0010_sitesettings')]
 
     operations = [
         migrations.CreateModel(

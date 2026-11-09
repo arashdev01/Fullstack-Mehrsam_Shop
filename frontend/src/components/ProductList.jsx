@@ -19,28 +19,43 @@ export default function ProductList() {
   const location = useLocation();
 
   useEffect(() => {
-    setLoading(true);
+    let cancelled = false;
 
-    const url = `${API_URL}/api/products/`;
-    const queryParams = new URLSearchParams(location.search);
-    const search = queryParams.get('search');
-    const params = {};
+    const fetchProducts = async () => {
+      setLoading(true);
 
-    if (categoryId) params.category = categoryId;
-    if (search) params.search = search;
+      try {
+        const params = {};
+        const queryParams = new URLSearchParams(location.search);
+        const search = queryParams.get('search');
 
-    axios.get(url, { params })
-      .then(response => {
+        if (categoryId) params.category = categoryId;
+        if (search) params.search = search;
+
+        const response = await axios.get(
+          `${API_URL}/api/products/`,
+          { params }
+        );
+
         const data = response.data.results || response.data;
-        console.log('PRODUCT API:', response.data);
-        setProducts(Array.isArray(data) ? data : []);
-        setLoading(false);
-      })
-      .catch(error => {
-        console.error('خطا:', error);
-        setProducts([]);
-        setLoading(false);
-      });
+
+        if (!cancelled) {
+          setProducts(Array.isArray(data) ? data : []);
+        }
+      } catch (error) {
+        console.error('خطا در دریافت محصولات:', error);
+
+        if (!cancelled) setProducts([]);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    fetchProducts();
+
+    return () => {
+      cancelled = true;
+    };
   }, [categoryId, location.search]);
 
   const formatPrice = price => {

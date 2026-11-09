@@ -12,7 +12,16 @@ export default function ProductSidebar({ onFilterChange }) {
   const [latestProducts, setLatestProducts] = useState([]);
 
   useEffect(() => {
-    axios.get(`${API_URL}/api/categories/`).then(res => setCategories(res.data)).catch(() => {});
+    axios
+      .get(`${API_URL}/api/categories/`)
+      .then(res => {
+        const data = res.data.results || res.data;
+        setCategories(Array.isArray(data) ? data : []);
+      })
+      .catch(error => {
+        console.error('خطا در دریافت دسته‌بندی‌ها:', error);
+        setCategories([]);
+      });
     axios.get(`${API_URL}/api/products/`).then(res => {
       const data = res.data.results || res.data;
       setLatestProducts(data.slice(0, 3));
