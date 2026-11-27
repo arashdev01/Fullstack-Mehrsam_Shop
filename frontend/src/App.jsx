@@ -8,6 +8,7 @@ import BackToTop from './components/BackToTop';
 
 // صفحه اصلی
 import Slider from './components/Slider';
+import CategoryBoxes from './components/CategoryBoxes';
 import Hero from './components/Hero';
 import FeaturedProducts from './components/FeaturedProducts';
 import OnSaleTimer from './components/OnSaleTimer';
@@ -21,6 +22,7 @@ import PopupDiscount from './components/PopupDiscount';
 
 // صفحات فروشگاه
 import ShopPage from './pages/ShopPage';
+import QuickShopPage from './pages/QuickShopPage';
 import ProductList from './components/ProductList';
 import ProductDetail from './components/ProductDetail';
 import Cart from './components/Cart';
@@ -59,6 +61,7 @@ function App() {
           element={
             <>
               <Slider />
+              <CategoryBoxes />
               <Hero />
               <FeaturedProducts />
               <OnSaleTimer />
@@ -73,8 +76,9 @@ function App() {
           }
         />
 
-        {/* صفحه فروشگاه قدیمی */}
+        {/*  فروشگاه قدیمی */}
         <Route path="/shop" element={<ShopPage />} />
+        <Route path="/quick-shop" element={<QuickShopPage />} />
 
         {/* لیست تمام محصولات */}
         <Route path="/products" element={<ProductList />} />

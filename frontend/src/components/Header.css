@@ -163,6 +163,7 @@ section#header #main-nav .sub-menu li a:hover { background:#fff8ec; color:#fcb94
     padding: 0 !important;
     margin: 0 !important;
     flex: 0 0 auto !important;
+    width: auto !important;
   }
   section#header #encode43254bvfb #encode4326523bvfb a {
     padding: 0 !important;
@@ -173,6 +174,8 @@ section#header #main-nav .sub-menu li a:hover { background:#fff8ec; color:#fcb94
     width: auto !important;
     padding: 0 !important;
     margin: 0 !important;
+    transform: scale(1.2) !important;
+    transform-origin: center center !important;
   }
   section#header #encode43254bvfb .col-12.col-md-5.col-xl-6 {
     padding: 0 !important;
@@ -241,5 +244,13 @@ section#header #main-nav .sub-menu li a:hover { background:#fff8ec; color:#fcb94
 
   .col-md-4.d-none.d-lg-flex {
     display: none !important;
+  }
+}
+
+/* Mehrsam mobile logo override */
+@media screen and (max-width: 991px) {
+  #encode4326523bvfb img {
+    transform: scale(1.2) !important;
+    transform-origin: center center !important;
   }
 }
